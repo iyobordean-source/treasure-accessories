@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accessorize With Treasure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #9A7A2E;
+      --black: #0a0a0a;
+      --cream: #FAF7F2;
+      --pink: #F2C4CE;
+      --pink-soft: #FDF0F3;
+      --text-muted: #6B6B6B;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo img {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+    }
+
+    .logo-placeholder {
+      height: 38px;
+      width: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--black);
+      color: var(--gold) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 0;
+      letter-spacing: 2px !important;
+      font-size: 0.7rem !important;
+      transition: all 0.3s ease !important;
+      border: 1px solid var(--black);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+      border-color: var(--gold) !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5% 4rem 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--black);
+      color: var(--gold);
+      text-decoration: none;
+      padding: 0.9rem 2.2rem;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: 1px solid var(--black);
+      transition: all 0.35s ease;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      font-size: 0.75rem;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .hero-image-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hero-img-placeholder .gold-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-img-placeholder .gold-ring::before {
+      content: '';
+      position: absolute;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.5);
+    }
+
+    .hero-img-placeholder .gold-ring span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .hero-img-placeholder p {
+      color: rgba(201, 168, 76, 0.5);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Hero overlay decorations */
+    .hero-deco {
+      position: absolute;
+      bottom: 2rem; left: 8%;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      z-index: 3;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(0,0,0,0.15);
+    }
+
+    /* Gold strip */
+    .gold-strip {
+      position: absolute;
+      right: 0; top: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--black);
+      padding: 1rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(201, 168, 76, 0.3);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .marquee-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── COLLECTIONS ── */
+    .collections {
+      padding: 7rem 6% 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-tag {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .view-all {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 2px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      position: relative;
+      cursor: pointer;
+    
+    }
+
+    .product-card:first-child {
+      grid-row: span 2;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #f0ebe4;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-card:first-child .product-image {
+      aspect-ratio: unset;
+      height: 100%;
+    }
+
+    .product-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+    }
+
+    .product-img-placeholder span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold-dark);
+    }
+
+    .product-img-placeholder p {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Add image tag */
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-image img,
+    .product-card:hover .product-image {
+      transform: scale(1.04);
+    }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0);
+      transition: background 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1.5rem;
+    }
+
+    .product-card:hover .product-overlay {
+      background: rgba(10,10,10,0.3);
+    }
+
+    .order-btn {
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.6rem 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .order-btn {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .product-info {
+      padding: 1rem 0.2rem 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.2rem;
+    }
+
+    .product-price {
+      font-size: 0.75rem;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 6rem 0;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .about-image-side {
+      position: relative;
+      min-height: 500px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0.3;
+    }
+
+    .about-img-placeholder .ring-large {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img-placeholder span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--gold);
+    }
+
+    .about-content {
+      padding: 5rem 8% 5rem 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about .section-tag { color: var(--gold-light); }
+    .about .section-tag::before { background: var(--gold-light); }
+
+    .about .section-title { color: var(--white); }
+    .about .section-title em { color: var(--gold); }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      max-width: 420px;
+    }
+
+    .about-divider {
+      width: 50px; height: 1px;
+      background: rgba(201, 168, 76, 0.4);
+      margin: 2rem 0;
+    }
+
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .value-icon {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .value-icon span { font-size: 0.7rem; }
+
+    .value-text h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .value-text p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── FEATURED / BANNER ── */
+    .banner {
+      padding: 5rem 6%;
+      background: var(--pink-soft);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: 'A';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30vw;
+      color: rgba(201, 168, 76, 0.04);
+      font-weight: 300;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .banner-tag { justify-content: center; }
+
+    .banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: var(--black);
+    }
+
+    .banner-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .banner-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ── ORDER / CTA ── */
+    .order-section {
+      padding: 7rem 6%;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .order-content .section-title { margin-top: 0.5rem; }
+
+    .order-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-top: 1.2rem;
+      font-weight: 300;
+      max-width: 400px;
+    }
+
+    .order-steps {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .order-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      width: 30px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .step-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      line-height: 1.5;
+    }
+
+    .step-text strong {
+      display: block;
+      color: var(--black);
+      font-weight: 500;
+      margin-bottom: 0.1rem;
+    }
+
+    .order-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--black);
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-action::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .wa-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .order-action h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .order-action p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 240px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-family: 'Jost', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .wa-btn:hover {
+      background: #1ebe5b;
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 3rem 6% 2rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 1px;
+    }
+
+    .footer-gold-line {
+      width: 30px; height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-tag { animation: fadeUp 0.6s ease 0.1s both; }
+    .hero-title { animation: fadeUp 0.7s ease 0.2s both; }
+    .hero-subtitle { animation: fadeUp 0.7s ease 0.35s both; }
+    .hero-actions { animation: fadeUp 0.7s ease 0.45s both; }
+    .hero-deco { animation: fadeUp 0.7s ease 0.55s both; }
+    .hero-right { animation: fadeIn 1s ease 0.3s both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 50vw; min-height: 280px; }
+      .hero-left { padding: 4rem 6% 3rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-card:first-child { grid-row: span 1; }
+      .product-card:first-child .product-image { aspect-ratio: 3/4; height: auto; }
+      .about { grid-template-columns: 1fr; }
+      .about-image-side { min-height: 280px; }
+      .order-section { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-deco { display: none; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .footer-top { flex-direction: column; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <!-- Replace src with actual logo path: <img src="assets/logo.png" alt="Logo"> -->
+      <div class="logo-placeholder">A</div>
+      <span class="nav-brand">Accessorize With Treasure</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#order" class="nav-cta">Order Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">New Collection 2025</div>
+      <h1 class="hero-title">
+        Accessories that<br>
+        <em>define</em> you
+      </h1>
+      <p class="hero-subtitle">
+        Curated luxury pieces for the girl who knows exactly what she wants.
+        Jewellery, bags, hair accessories — all things girlie, all things Treasure.
+      </p>
+      <div class="hero-actions">
+        <a href="#collections" class="btn-primary">Shop Collections</a>
+        <a href="#order" class="btn-secondary">Order via WhatsApp</a>
+      </div>
+      <div class="hero-deco">
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Handpicked</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">✦</div>
+          <div class="hero-stat-label">Luxury Quality</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">Fast</div>
+          <div class="hero-stat-label">Delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      Replace with a real hero image: <img src="assets/Brand-logo.jpg" style="width:100%;height:100%;object-fit:cover">
+      <div class="hero-img-placeholder">
+        <div class="gold-ring"><i class="fa-solid fa-gem" style="color:var(--gold);font-size:2rem;"></i></div>
+        <p>Hero Image Here</p>
+      </div>
+      <div class="gold-strip"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>Luxury Accessories</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Girlie Vibes Only</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Hair Accessories</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Jewellery & Bags</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Fast Delivery</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Accessorize With Treasure</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Luxury Accessories</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Girlie Vibes Only</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Hair Accessories</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Jewellery & Bags</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Fast Delivery</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Accessorize With Treasure</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Our Products</div>
+        <h2 class="section-title">The <em>Collection</em></h2>
+      </div>
+      <a href="#order" class="view-all">Order Now →</a>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 - Featured (tall) -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="assets/lip sticks.jpg" alt="Product 1">
+          <div class="product-img-placeholder">
+            <i class="fa-solid fa-star" style="font-size:2.5rem;color:var(--gold-dark);opacity:0.4;"></i>
+            <p>Product Photo</p>
+          </div>
+          <div class="product-overlay">
+            <a href="#order" class="order-btn">Order Now</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Lip-sticks</div>
+          <div class="product-price">Contact for Price</div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="assets/IMG-20260503-WA0080.jpg" alt="Product 2">
+          <div class="product-img-placeholder">
+            <i class="fa-solid fa-scissors" style="font-size:2.5rem;color:var(--gold-dark);opacity:0.4;"></i>
+            <p>Product Photo</p>
+          </div>
+          <div class="product-overlay">
+            <a href="#order" class="order-btn">Order Now</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Hair Accessories</div>
+          <div class="product-price">Contact for Price</div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="assets/jewlerry.jpg" alt="Product 3">
+          <div class="product-img-placeholder">
+            <i class="fa-solid fa-ring" style="font-size:2.5rem;color:var(--gold-dark);opacity:0.4;"></i>
+            <p>Product Photo</p>
+          </div>
+          <div class="product-overlay">
+            <a href="#order" class="order-btn">Order Now</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Jewellery</div>
+          <div class="product-price">Contact for Price</div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="assets/handbag.jpg" alt="Product 4">
+          <div class="product-img-placeholder">
+            <i class="fa-solid fa-bag-shopping" style="font-size:2.5rem;color:var(--gold-dark);opacity:0.4;"></i>
+            <p>Product Photo</p>
+          </div>
+          <div class="product-overlay">
+            <a href="#order" class="order-btn">Order Now</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bags & Purses</div>
+          <div class="product-price">Contact for Price</div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="assets/girlie set.jpg" alt="Product 5">
+          <div class="product-img-placeholder">
+            <i class="fa-solid fa-heart" style="font-size:2.5rem;color:var(--gold-dark);opacity:0.4;"></i>
+            <p>Product Photo</p>
+          </div>
+          <div class="product-overlay">
+            <a href="#order" class="order-btn">Order Now</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Stanley cups</div>
+          <div class="product-price">Contact for Price</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-image-side">
+      <img src="assets/Brand-logo.jpg" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+      <div class="about-img-placeholder">
+        <div class="ring-large"><i class="fa-solid fa-gem" style="font-size:3rem;color:var(--gold);"></i></div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">More than<br><em>accessories</em></h2>
+      <p class="about-text">
+        Accessorize With Treasure was born from a love of all things girlie, 
+        classy, and luxurious. Every piece in our collection is carefully 
+        handpicked to help you express your best self — because the right 
+        accessory doesn't just complete an outfit, it tells your story.
+      </p>
+      <div class="about-divider"></div>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="value-icon"><i class="fa-solid fa-gem" style="font-size:0.65rem;color:var(--gold);"></i></div>
+          <div class="value-text">
+            <h4>Curated Quality</h4>
+            <p>Every piece is handpicked with care and attention to detail.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="value-icon"><i class="fa-solid fa-heart" style="font-size:0.65rem;color:var(--gold);"></i></div>
+          <div class="value-text">
+            <h4>Made For You</h4>
+            <p>Pieces designed for the girl who values style and substance.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="value-icon"><i class="fa-solid fa-bolt" style="font-size:0.65rem;color:var(--gold);"></i></div>
+          <div class="value-text">
+            <h4>Fast & Reliable</h4>
+            <p>Quick delivery and easy ordering right through WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="section-tag banner-tag">Limited Pieces</div>
+    <h2 class="banner-title">
+      Every girl deserves to feel<br><em>extraordinarily</em> herself
+    </h2>
+    <p class="banner-sub">
+      Browse our latest collection of luxury accessories. 
+      New pieces drop regularly — don't miss out.
+    </p>
+    <a href="#order" class="btn-primary">Shop Now</a>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order-section" id="order">
+    <div class="order-content">
+      <div class="section-tag">Easy Ordering</div>
+      <h2 class="section-title">Order in<br><em>3 simple steps</em></h2>
+      <p class="order-text">
+        No complicated checkout. Just click the WhatsApp button, 
+        tell us what you want, and we'll sort everything out for you.
+      </p>
+      <div class="order-steps">
+        <div class="order-step">
+          <div class="step-num">01</div>
+          <div class="step-text">
+            <strong>Browse the Collection</strong>
+            Pick the piece you love from our gallery above.
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">02</div>
+          <div class="step-text">
+            <strong>Message on WhatsApp</strong>
+            Click the button and tell us what you want.
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">03</div>
+          <div class="step-text">
+            <strong>Receive Your Order</strong>
+            We confirm, you pay, we deliver. Simple.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="order-action">
+      <i class="fa-brands fa-whatsapp wa-icon" style="color:#25D366;"></i>
+      <h3>Ready to order?</h3>
+      <p>Chat with us on WhatsApp and we'll help you find the perfect piece.</p>
+      <!-- Replace YOUR_WHATSAPP_NUMBER with Treasure's number e.g. 2348012345678 -->
+      <a href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hi%20Treasure!%20I%20want%20to%20order%20an%20accessory%20from%20your%20collection%20🛍️" class="wa-btn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Accessorize With <span>Treasure</span></div>
+        <div class="footer-tagline">Luxury • Classy • Cute</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Accessorize With Treasure. All rights reserved.</p>
+      <div class="footer-gold-line"></div>
+    </div>
+  </footer>
+
+</body>
+</html>
